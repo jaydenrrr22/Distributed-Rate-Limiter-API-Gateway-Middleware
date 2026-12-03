@@ -4,3 +4,4 @@ redis>=5.0.0
 pytest
 pytest-asyncio
 httpx
+locust==2.47.0

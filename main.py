@@ -21,7 +21,7 @@ async def get_lua_sha():
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    await lua_script_sha
+    await get_lua_sha()
     yield
     await redis_client.aclose()
 
