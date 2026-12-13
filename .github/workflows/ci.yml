@@ -12,13 +12,15 @@ jobs:
 
     services:
       redis:
-        images: redis:7-alpine
+        image: redis:7-alpine
         ports:
           - 6379:6379
-        options: -- health-cmd "redis-cli ping"
-          -- health-interval 10s
-          -- helath-timeout 5s
-          -- health-retries 5
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -36,6 +38,6 @@ jobs:
 
       - name: Run Python Suite
         env:
-          REDIS-HOST: localhost
-          REDIS-PORT: "6379"
+          REDIS_HOST: localhost
+          REDIS_PORT: "6379"
         run: pytest -v
